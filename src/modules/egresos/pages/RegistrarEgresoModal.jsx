@@ -4,7 +4,6 @@ import {
   XMarkIcon,
   PlusCircleIcon,
   PencilSquareIcon,
-  IdentificationIcon,
   ReceiptPercentIcon,
   BanknotesIcon,
   CalendarDaysIcon,
@@ -23,6 +22,8 @@ import { EgresosServices } from '../services';
 import { getChangedFields } from '../../../helper/getChangedFields';
 import { toast } from 'react-toastify';
 import { egresoSchema, egresoUpdate } from '../schema';
+
+import { useNotification } from '../../../providers/NotificationProvider';
 
 const INITIAL_FORM = {
   categoria_egreso_id: '',
@@ -46,6 +47,8 @@ export default function EgresoModal({
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
+
+  const notify = useNotification();
 
   const [loadingSave, setLoadingSave] = useState(false);
 
@@ -173,6 +176,7 @@ export default function EgresoModal({
       const { fieldErrors } = result.error.flatten();
       setErrors(fieldErrors);
       toast.error('Datos incorrectos');
+
       return;
     }
     openModal(isEdit ? MODALS.EDIT : MODALS.CREATE, result.data);
@@ -190,7 +194,6 @@ export default function EgresoModal({
         monto: Number(form.monto),
       };
 
-      console.log(payload);
       const response = isEdit
         ? await EgresosServices.update({ id, body: payload })
         : await EgresosServices.create({ body: payload });
@@ -203,11 +206,8 @@ export default function EgresoModal({
       dataLoad();
     } catch (error) {
       closeModal();
-      setMessage(
-        error.response?.data?.message ||
-          error.message ||
-          'No se pudo guardar el egreso',
-      );
+      notify.error(error.message || 'No se pudo guardar el egreso');
+      setMessage(error.message || 'No se pudo guardar el egreso');
     } finally {
       setLoadingSave(false);
     }
@@ -218,7 +218,6 @@ export default function EgresoModal({
 
   return (
     <>
-      {' '}
       <div
         className="
         fixed inset-0 z-50

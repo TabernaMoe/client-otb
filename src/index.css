@@ -1,1 +1,54 @@
 @import 'tailwindcss';
+
+@keyframes notificationIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes notificationProgress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.notification-enter {
+  animation: notificationIn 0.25s ease-out;
+}
+
+.notification-progress {
+  animation-name: notificationProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.notification-modal {
+  animation: modalIn 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification-enter,
+  .notification-modal,
+  .notification-progress {
+    animation: none;
+  }
+}

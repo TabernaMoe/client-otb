@@ -1,249 +1,162 @@
-import { useEffect, useState } from 'react';
 import {
-  ArrowPathIcon,
-  ClockIcon,
+  BeakerIcon,
   MagnifyingGlassIcon,
-  PencilSquareIcon,
-  PlusIcon,
+  XMarkIcon,
 } from '@heroicons/react/24/outline';
-import { toast } from 'react-toastify';
-import DataTable from '../../../components/DataTable';
-import PageHeader from '../../../components/PageHeader';
-import HistorialLecturasModal from '../components/HistorialLecturasModal';
-import LecturaModal from '../components/LecturaModal';
-import { LecturasServices } from '../services/lecturas.services';
-import { MODALS, useModalManager } from '../../../hooks/useModalManager';
 
-export default function LecturasPage() {
-  const [acciones, setAcciones] = useState([]);
-  //
-  const [openModalHistorial, setOpenModalHistorial] = useState(false);
-  const [historialId, setHistorialId] = useState(null);
-  const [accion, setAccion] = useState(null);
-  //
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { LecturaService } from '../services';
+import DataTableLocal from '../../../components/DataTableLocal';
+import { getColumns } from '../colums';
+import { useNotification } from '../../../providers/NotificationProvider';
+import { useNavigate } from 'react-router-dom';
 
-  const [modificaM3, setModificaM3] = useState(false);
-  const [dataModificaM3, setDataModificaM3] = useState(false);
+const normalizarTexto = (valor) =>
+  String(valor ?? '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
 
-  //
+export default function Lecturaspage() {
+  const [filas, setFilas] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(10);
-  const [total, setTotal] = useState(0);
-  const [totalPages, setTotalPages] = useState(1);
-  const [search, setSearch] = useState('');
-  const [query, setQuery] = useState('');
-  const [modal, setModal] = useState({
-    open: false,
-    mode: 'create',
-    accion: null,
-  });
-  const [historial, setHistorial] = useState({ open: false, accion: null });
+  const [busqueda, setBusqueda] = useState('');
 
-  const fetchLecturas = async () => {
-    setLoading(true);
-    const response = await LecturasServices.getAll({
-      page,
-      limit,
-      search: query,
-    });
-    setLoading(false);
+  const notify = useNotification();
+  const navigate = useNavigate();
 
-    if (!response.ok) return toast.error(response.message);
+  const cargarDatos = useCallback(async () => {
+    try {
+      setLoading(true);
 
-    setAcciones(response.data);
-    setTotal(response.total);
-    setTotalPages(response.totalPages);
-  };
+      const response = await LecturaService.getAll();
+
+      if (!response.ok) {
+        throw new Error(response.message || 'No se pudo cargar las lecturas');
+      }
+
+      setFilas(Array.isArray(response?.data) ? response.data : []);
+    } catch (e) {
+      notify.error(e.message);
+    } finally {
+      setLoading(false);
+    }
+  }, [notify]);
 
   useEffect(() => {
-    fetchLecturas();
-  }, [page, limit, query]);
+    cargarDatos();
+  }, [cargarDatos]);
 
-  const openModal = (mode, accion) => setModal({ open: true, mode, accion });
-  const closeModal = () =>
-    setModal({ open: false, mode: 'create', accion: null });
+  // Filtrar registros mediante el buscador
+  const filasFiltradas = useMemo(() => {
+    const termino = normalizarTexto(busqueda);
 
-  const openHistorial = async (accion) => {
-    const response = await LecturasServices.getById(accion.id);
-    if (!response.ok) return toast.error(response.message);
-    setHistorial({ open: true, accion: response.data });
-  };
+    if (!termino) return filas;
 
-  const columns = [
-    {
-      header: 'Acción',
-      cell: ({ row }) => (
-        <div>
-          <p className="font-semibold text-slate-900">
-            #{row.original.codigo_interno}
-          </p>
-          <p className="text-xs text-slate-500">{row.original.estado}</p>
-        </div>
-      ),
-    },
-    {
-      accessorKey: 'nombre_completo',
-      header: 'Socio',
-    },
-    {
-      accessorKey: 'nro_medidor',
-      header: 'Medidor',
-    },
-    {
-      accessorKey: 'nombre_calle',
-      header: 'Calle',
-    },
-    {
-      accessorKey: 'nombre_tarifa',
-      header: 'Tarifa',
-    },
-    {
-      header: 'Última lectura',
-      cell: ({ row }) => {
-        const lectura = row.original.lecturas[0];
-        return lectura ? `${lectura.lectura_actual}` : 'Pendiente';
-      },
-    },
-    {
-      header: 'Consumo',
-      cell: ({ row }) => {
-        const lectura = row.original.lecturas[0];
-        return lectura ? `${lectura.consumo_m3} m³` : '-';
-      },
-    },
-    {
-      header: 'Acciones',
-      cell: ({ row }) => {
-        const accion = row.original;
-        const tieneLectura = accion.lecturas.length > 0;
+    const palabras = termino.split(/\s+/);
 
-        return (
-          <div className="flex items-center gap-2">
-            <ActionButton
-              title="Registrar lectura"
-              onClick={() => openModal('create', accion)}
-            >
-              <PlusIcon className="h-4 w-4" />
-            </ActionButton>
+    return filas.filter((fila) => {
+      const campos = [
+        fila.codigo_interno,
+        fila.nombre_completo,
+        fila.nombre_calle,
+        fila.nombre_tarifa,
+        fila.periodo,
+        fila.lectura_actual,
+        fila.consumo_m3,
+        fila.precio,
+      ];
 
-            <ActionButton
-              title="Historial"
-              onClick={() => {
-                setOpenModalHistorial(true);
-                setHistorialId(row.original.id);
-                setAccion(accion);
-              }}
-            >
-              <ClockIcon className="h-4 w-4" />
-            </ActionButton>
+      const contenido = normalizarTexto(campos.join(' '));
 
-            {tieneLectura && (
-              <ActionButton
-                title="Editar lectura"
-                onClick={() => openModal('edit', accion)}
-              >
-                <PencilSquareIcon className="h-4 w-4" />
-              </ActionButton>
-            )}
+      return palabras.every((palabra) => contenido.includes(palabra));
+    });
+  }, [filas, busqueda]);
 
-            <ActionButton
-              title="Cambio de medidor"
-              onClick={() => openModal('cambio', accion)}
-            >
-              <ArrowPathIcon className="h-4 w-4" />
-            </ActionButton>
-          </div>
-        );
-      },
-    },
-  ];
+  const columns = useMemo(
+    () =>
+      getColumns({
+        onVerLecturas: (accion) => {
+          navigate('/admin/lectura/historial', {
+            state: {
+              accion,
+            },
+          });
+        },
+      }),
+    [navigate],
+  );
 
   return (
-    <>
-      {' '}
-      <section className="space-y-5">
-        <PageHeader
-          title="Lecturas de agua"
-          description="Registra lecturas, consulta el historial y gestiona cambios de medidor."
-          action={
+    <div className="space-y-6">
+      {/* Encabezado */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-4">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-blue-600 shadow-sm">
+            <BeakerIcon className="h-7 w-7" />
+          </div>
+
+          <div className="min-w-0">
+            <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+              Gestión de lecturas
+            </h2>
+
+            <p className="mt-1 text-sm leading-relaxed text-slate-500">
+              Registra, consulta y administra las lecturas de consumo de agua de
+              los socios.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Buscador */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative w-full sm:max-w-md">
+          <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+
+          <input
+            type="text"
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+            placeholder="Buscar socio, código, calle..."
+            aria-label="Buscar lecturas"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-11 text-sm text-slate-700 shadow-sm outline-none transition-all placeholder:text-slate-400 focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10"
+          />
+
+          {busqueda && (
             <button
               type="button"
-              onClick={fetchLecturas}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700"
+              onClick={() => setBusqueda('')}
+              title="Limpiar búsqueda"
+              aria-label="Limpiar búsqueda"
+              className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
             >
-              <ArrowPathIcon
-                className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`}
-              />
-              Actualizar
+              <XMarkIcon className="h-4 w-4" />
             </button>
-          }
-        />
+          )}
+        </div>
 
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            setPage(1);
-            setQuery(search.trim());
-          }}
-          className="flex max-w-xl gap-2"
-        >
-          <div className="relative flex-1">
-            <MagnifyingGlassIcon className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-            <input
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Buscar socio, medidor o acción"
-              className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-emerald-500"
-            />
+        {/* Contador de registros */}
+        {!loading && (
+          <div className="flex items-center gap-2 text-sm text-slate-500">
+            Mostrando
+            <span className="font-semibold text-slate-700">
+              {filasFiltradas.length}
+            </span>
+            de
+            <span className="font-semibold text-slate-700">{filas.length}</span>
+            registros
           </div>
-          <button
-            type="submit"
-            className="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white"
-          >
-            Buscar
-          </button>
-        </form>
+        )}
+      </div>
 
-        <DataTable
-          data={acciones}
-          columns={columns}
-          loading={loading}
-          page={page}
-          limit={limit}
-          totalPages={totalPages}
-          totalItems={total}
-          onPageChange={setPage}
-          onLimitChange={(value) => {
-            setLimit(value);
-            setPage(1);
-          }}
-        />
-
-        <LecturaModal {...modal} onClose={closeModal} onSaved={fetchLecturas} />
-
-        <HistorialLecturasModal
-          open={openModalHistorial}
-          accion_id={historialId}
-          accion={accion}
-          onClose={() => {
-            setOpenModalHistorial(false);
-          }}
-        />
-      </section>
-    </>
-  );
-}
-
-function ActionButton({ title, onClick, children }) {
-  return (
-    <button
-      type="button"
-      title={title}
-      onClick={onClick}
-      className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-50 hover:text-emerald-700"
-    >
-      {children}
-    </button>
+      {/* Tabla de lecturas */}
+      <DataTableLocal
+        columns={columns}
+        data={filasFiltradas}
+        loading={loading}
+      />
+    </div>
   );
 }

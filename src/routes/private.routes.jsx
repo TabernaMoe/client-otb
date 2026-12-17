@@ -12,15 +12,20 @@ import SocioLayout from '../layouts/SocioLayout';
 import CambioNombreAlcantarilladoPage from '../modules/cambioNombreAlcantarillado/pages/CambioNombrePage';
 
 import EgresosTab from '../modules/egresos/pages/EgresosTab';
+//reportes
+import AccionReporteTab from '../modules/reportes/accion/AccionTab';
+import ReporteTabPage from '../modules/reportes/cobros/CobrosTab';
+import ReporteReciboTab from '../modules/reportes/recibo/ReciboTab';
+import ReporteEgreso from '../modules/reportes/egreso/page/Egreso';
+//
+import LecturasAccionPage from '../modules/lecturas/lecturasAccion/page/LecturasAccionPage';
 
 // Admin pages (lazy)
 const AdminDashboardPage = lazy(
   () => import('../modules/Admin/pages/AdminDashboardPage'),
 );
 const AdminPage = lazy(() => import('../modules/Admin/pages/AdminPage'));
-const ReportesPage = lazy(
-  () => import('../modules/reportes/pages/ReportesHubPage'),
-);
+
 const RolesPage = lazy(() => import('../modules/roles/pages/RolesPage'));
 const GestionesPage = lazy(
   () => import('../modules/gestiones/pages/GestionesPage'),
@@ -51,9 +56,7 @@ const CambioNombrePage = lazy(
 const LecturasPage = lazy(
   () => import('../modules/lecturas/pages/LecturasPage'),
 );
-const ModificarMora = lazy(
-  () => import('../modules/lecturas/modificar-mora/ModificarMora'),
-);
+
 const CobrosAguaPage = lazy(
   () => import('../modules/cobrosAgua/pages/CobrosAguaPage'),
 );
@@ -78,13 +81,6 @@ const ReciboUniversaPage = lazy(
 );
 const CobroUniversalDosPage = lazy(
   () => import('../modules/reciboUniversal/page/cobroUniversalPage'),
-);
-const RecibosByAccionPage = lazy(
-  () =>
-    import('../modules/reportes/recibos/recibosByAccion/RecibosByAccionPage'),
-);
-const ReciboBySocioPage = lazy(
-  () => import('../modules/reportes/recibos/recibosBySocio/ReciboBySocioPage'),
 );
 
 // Socio portal pages (lazy)
@@ -122,8 +118,7 @@ export const privateRoutes = (
   <Route element={<ProtectedRoute />}>
     <Route element={<AccountTypeRoute allowed={['ADMIN']} />}>
       <Route path="/admin" element={<AdminLayout />}>
-        <Route index element={<Navigate to="dashboard" replace />} />
-        <Route path="dashboard" element={load(AdminDashboardPage)} />
+        <Route index element={<Navigate to="socios" replace />} />
 
         <Route element={guard(PERMS.USUARIOS)}>
           <Route path="usuarios" element={load(AdminPage)} />
@@ -196,7 +191,7 @@ export const privateRoutes = (
 
         <Route element={guard(PERMS.LECTURAS)}>
           <Route path="lecturas" element={load(LecturasPage)} />
-          <Route path="lectura-mora" element={load(ModificarMora)} />
+          <Route path="lectura/historial" element={<LecturasAccionPage />} />
         </Route>
 
         <Route element={guard(PERMS.ASAMBLEAS)}>
@@ -208,16 +203,10 @@ export const privateRoutes = (
         </Route>
 
         <Route element={guard(PERMS.REPORTES)}>
-          <Route path="reportes" element={load(ReportesPage)} />
-          <Route path="reportes-recibo" element={load(ReportesPage)} />
-          <Route
-            path="reportes-recibo-accion"
-            element={load(RecibosByAccionPage)}
-          />
-          <Route
-            path="reportes-recibo-socio"
-            element={load(ReciboBySocioPage)}
-          />
+          <Route path="reportes-accion" element={<AccionReporteTab />} />
+          <Route path="reportes-cobro" element={<ReporteTabPage />} />
+          <Route path="reportes-recibo" element={<ReporteReciboTab />} />
+          <Route path="reportes-egreso" element={<ReporteEgreso />} />
         </Route>
 
         <Route element={guard(PERMS.INVENTARIO)}>

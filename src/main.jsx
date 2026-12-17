@@ -6,10 +6,13 @@ import './index.css';
 import { ToastContainer } from 'react-toastify';
 
 import AppRouter from './routes/AppRouter';
+import { NotificationProvider } from './providers/NotificationProvider';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <AppRouter />
+    <NotificationProvider>
+      <AppRouter />
+    </NotificationProvider>
 
     <ToastContainer
       position="bottom-right"

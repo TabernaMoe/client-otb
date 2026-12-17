@@ -38,14 +38,14 @@ import {
 import { PERMS } from '../routes/permissions';
 
 export const AdminNav = [
-  {
-    id: 'principal',
-    title: 'Panel principal',
-    icon: HomeIcon,
-    items: [
-      { label: 'Dashboard', to: '/admin/dashboard', icon: Squares2X2Icon },
-    ],
-  },
+  // {
+  //   id: 'principal',
+  //   title: 'Panel principal',
+  //   icon: HomeIcon,
+  //   items: [
+  //     { label: 'Dashboard', to: '/admin/dashboard', icon: Squares2X2Icon },
+  //   ],
+  // },
   {
     id: 'socios',
     title: 'Socios',
@@ -133,7 +133,7 @@ export const AdminNav = [
         permission: PERMS.COBROS,
       },
       {
-        label: 'Cobro universal',
+        label: 'Cuentas por cobrar',
         to: '/admin/cobro-universal-dos',
         icon: CurrencyDollarIcon,
         permission: PERMS.COBROS,
@@ -146,15 +146,9 @@ export const AdminNav = [
     icon: DocumentMagnifyingGlassIcon,
     items: [
       {
-        label: 'Lecturas',
+        label: 'Consumo de agua',
         to: '/admin/lecturas',
         icon: ClipboardDocumentListIcon,
-        permission: PERMS.LECTURAS,
-      },
-      {
-        label: 'Mora',
-        to: '/admin/lectura-mora',
-        icon: ExclamationTriangleIcon,
         permission: PERMS.LECTURAS,
       },
     ],
@@ -165,23 +159,50 @@ export const AdminNav = [
     icon: ChartBarIcon,
     items: [
       {
-        label: 'Gestión de recibos',
+        label: 'Accion',
+        to: '/admin/reportes-accion',
+        icon: UserCircleIcon,
+        permission: PERMS.REPORTES,
+      },
+
+      {
+        label: 'Cobros',
+        to: '/admin/reportes-cobro',
+        icon: DocumentTextIcon,
+        permission: PERMS.REPORTES,
+      },
+
+      {
+        label: 'Recibos',
         to: '/admin/reportes-recibo',
         icon: DocumentTextIcon,
         permission: PERMS.REPORTES,
       },
+
       {
-        label: 'Recibos por acción',
-        to: '/admin/reportes-recibo-accion',
-        icon: ClipboardDocumentCheckIcon,
+        label: 'Egresos',
+        to: '/admin/reportes-egreso',
+        icon: DocumentTextIcon,
         permission: PERMS.REPORTES,
       },
-      {
-        label: 'Recibos por socio',
-        to: '/admin/reportes-recibo-socio',
-        icon: UserCircleIcon,
-        permission: PERMS.REPORTES,
-      },
+      // {
+      //   label: 'Gestión de recibos',
+      //   to: '/admin/reportes-recibo',
+      //   icon: DocumentTextIcon,
+      //   permission: PERMS.REPORTES,
+      // },
+      // {
+      //   label: 'Recibos por acción',
+      //   to: '/admin/reportes-recibo-accion',
+      //   icon: ClipboardDocumentCheckIcon,
+      //   permission: PERMS.REPORTES,
+      // },
+      // {
+      //   label: 'Recibos por socio',
+      //   to: '/admin/reportes-recibo-socio',
+      //   icon: UserCircleIcon,
+      //   permission: PERMS.REPORTES,
+      // },
     ],
   },
   {

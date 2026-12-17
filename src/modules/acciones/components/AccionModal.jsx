@@ -14,6 +14,7 @@ import { CallesServices } from '../../calles/services/calles.services';
 import { validateAccion, validateAccionEdit } from '../schema/acciones.schema';
 import { AccionesServices as Servs } from '../services/acciones.services';
 import TipoAccionCards from './TipoAccionCards';
+import { useNotification } from '../../../providers/NotificationProvider';
 
 const initialForm = {
   socio_id: '',
@@ -29,7 +30,6 @@ const initialForm = {
 const estadoOptions = [
   { value: 'ACTIVO', label: 'Activo' },
   { value: 'PASIVO', label: 'Pasivo' },
-  { value: 'ANULADO', label: 'Anulado' },
 ];
 
 const EDITABLE_FIELDS = [
@@ -223,7 +223,6 @@ const getChangedFields = (original, current) => {
       return;
     }
 
- 
     if (field === 'nro_medidor') {
       const originalValue = original[field] ?? '';
       const currentValue = current[field] ?? '';
@@ -250,6 +249,8 @@ export default function AccionModal({
   onCreated,
 }) {
   const isEditing = Boolean(accionId);
+
+  const notify = useNotification();
 
   const [catalogos, setCatalogos] = useState({
     socios: [],
@@ -749,12 +750,6 @@ export default function AccionModal({
       if (isEditing) {
         payload = getChangedFields(originalForm, validation.data);
 
-        console.log('FORM ORIGINAL:', originalForm);
-
-        console.log('FORM ACTUAL:', validation.data);
-
-        console.log('CAMBIOS A ENVIAR:', payload);
-
         /**
          * El usuario abrió la modal
          * y presionó guardar sin cambiar nada.
@@ -773,6 +768,7 @@ export default function AccionModal({
         : await Servs.create(payload);
 
       if (!respuesta?.ok) {
+        notify.error(respuesta?.message);
         setMensaje(
           respuesta?.message ||
             `No se pudo ${isEditing ? 'actualizar' : 'registrar'} la acción`,
