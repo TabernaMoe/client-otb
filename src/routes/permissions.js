@@ -3,6 +3,7 @@ export const PERMS = {
   ROLES: ['rol.ver', 'roles.ver', 'auth.rol.ver'],
   GESTIONES: ['gestion.ver', 'gestiones.ver'],
   PERIODOS: ['periodo.ver', 'periodos.ver', 'gestion.ver', 'gestiones.ver'],
+  ACCION_AGUA: ['accion.agua.ver'],
   ACCIONES: ['acciones.accion.ver', 'accion.ver', 'acciones.ver'],
   DETALLE_ACCION: [
     'acciones.detalle.ver',

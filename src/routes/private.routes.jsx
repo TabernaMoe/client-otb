@@ -21,9 +21,7 @@ import ReporteEgreso from '../modules/reportes/egreso/page/Egreso';
 import LecturasAccionPage from '../modules/lecturas/lecturasAccion/page/LecturasAccionPage';
 
 // Admin pages (lazy)
-const AdminDashboardPage = lazy(
-  () => import('../modules/Admin/pages/AdminDashboardPage'),
-);
+
 const AdminPage = lazy(() => import('../modules/Admin/pages/AdminPage'));
 
 const RolesPage = lazy(() => import('../modules/roles/pages/RolesPage'));
@@ -33,13 +31,19 @@ const GestionesPage = lazy(
 const PeriodosPage = lazy(
   () => import('../modules/periodo/pages/PeriodosPage'),
 );
-const SocioPage = lazy(() => import('../modules/socios/pages/SocioPage'));
-const AccionesPage = lazy(
-  () => import('../modules/acciones/pages/AccionesPage'),
-);
-const DetalleAccionPage = lazy(
-  () => import('../modules/detalleAccion/pages/DetalleAccionPage'),
-);
+//const SocioPage = lazy(() => import('../modules/socios/pages/SocioPage'));
+import SocioPage from '../modules/socios/pages/SocioPage';
+//accion agua
+// const AccionesPage = lazy(
+//   () => import('../modules/acciones/pages/AccionesPage'),
+// );
+import AccionAguaPage from '../modules/accionAgua/accion/page/AccionPage';
+// const DetalleAccionPage = lazy(
+//   () => import('../modules/detalleAccion/pages/DetalleAccionPage'),
+// );
+import DetalleAccionAguaPage from '../modules/accionAgua/detalleAccion/page/DetalleAccionPage';
+import TipoAccionAguaPage from '../modules/accionAgua/tiposAccion/page/TipoAccionPage';
+//************ */
 const CobrosPage = lazy(() => import('../modules/cobros/pages/CobrosPage'));
 const AlcantarilladoPage = lazy(
   () => import('../modules/alcantarillado/pages/AlcantarilladoPage'),
@@ -47,9 +51,7 @@ const AlcantarilladoPage = lazy(
 const AccionesAlcantarilladoPage = lazy(
   () => import('../modules/alcantarillado/pages/AccionesAlcantarilladoPage'),
 );
-const CobroAlcantarilladoPage = lazy(
-  () => import('../modules/alcantarilladoCobros/pages/CobroAlcantarilladoPage'),
-);
+
 const CambioNombrePage = lazy(
   () => import('../modules/cambioNombre/pages/CambioNombrePage'),
 );
@@ -65,9 +67,9 @@ const CallesPage = lazy(() => import('../modules/calles/pages/CallesPage'));
 const AsambleasPage = lazy(
   () => import('../modules/asambleas/pages/AsambleasPage'),
 );
-const TipoAccionPage = lazy(
-  () => import('../modules/tipoAccion/pages/TipoAccionPage'),
-);
+// const TipoAccionPage = lazy(
+//   () => import('../modules/tipoAccion/pages/TipoAccionPage'),
+// );
 const InventarioPage = lazy(
   () => import('../modules/inventario/pages/InventarioPage'),
 );
@@ -137,13 +139,12 @@ export const privateRoutes = (
         </Route>
 
         <Route element={guard(PERMS.ACCIONES)}>
-          <Route path="acciones" element={load(AccionesPage)} />
+          <Route path="acciones-agua" element={<AccionAguaPage />} />
+          <Route path="tipo-accion-agua" element={<TipoAccionAguaPage />} />
+
           <Route path="acciones/adelantos" element={load(AdelantoPagosPage)} />
           <Route path="alcantarillado" element={load(AlcantarilladoPage)} />
-          <Route
-            path="alcantarillado-cobros"
-            element={load(CobroAlcantarilladoPage)}
-          />
+
           <Route
             path="alcantarillado/acciones"
             element={load(AccionesAlcantarilladoPage)}
@@ -153,11 +154,13 @@ export const privateRoutes = (
             path="cambio-nombre-alcantarillado"
             element={<CambioNombreAlcantarilladoPage />}
           />
-          <Route path="tipo-accion" element={load(TipoAccionPage)} />
         </Route>
 
         <Route element={guard(PERMS.DETALLE_ACCION)}>
-          <Route path="detalle-pago-accion" element={load(DetalleAccionPage)} />
+          <Route
+            path="detalle-accion-agua"
+            element={<DetalleAccionAguaPage />}
+          />
         </Route>
 
         <Route element={guard(PERMS.SOCIOS)}>

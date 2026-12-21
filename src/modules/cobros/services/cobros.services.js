@@ -4,7 +4,7 @@ import { toServiceError } from '../../../services/error';
 export class CobrosServices {
   static async getSocios(params = {}) {
     try {
-      const { data } = await api.get('/admin/cobro', { params });
+      const { data } = await api.get('/admin/cobros/socios', { params });
       return data;
     } catch (error) {
       return toServiceError(error);
@@ -13,7 +13,7 @@ export class CobrosServices {
 
   static async getSocioCobros(socioId) {
     try {
-      const { data } = await api.get(`/admin/cobro/${socioId}`);
+      const { data } = await api.get(`/admin/cobros/socios/${socioId}`);
       return data;
     } catch (error) {
       return toServiceError(error);

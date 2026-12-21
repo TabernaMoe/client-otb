@@ -181,3 +181,101 @@ export const reqDecimal = ({ label = 'Monto', required = true } = {}) => {
 
   return schema;
 };
+export const reqEnum = ({
+  label = 'Campo',
+  values = [],
+  required = true,
+} = {}) => {
+  const schema = z.enum(values, {
+    required_error: `Debe seleccionar ${label.toLowerCase()}`,
+    invalid_type_error: `Debe seleccionar ${label.toLowerCase()}`,
+  });
+
+  return required ? schema : schema.optional();
+};
+export const reqIntegerId = ({
+  label = 'Campo',
+  required = true,
+  positive = true,
+} = {}) => {
+  let schema = z.coerce
+    .number({
+      required_error: `Debe ingresar ${label.toLowerCase()}`,
+      invalid_type_error: `${label} debe ser un número`,
+    })
+    .int(`${label} debe ser un número entero`);
+
+  if (positive) {
+    schema = schema.positive(`${label} debe ser mayor a 0`);
+  }
+
+  if (!required) {
+    return z.preprocess((value) => {
+      if (value === '' || value === null) {
+        return undefined;
+      }
+
+      return value;
+    }, schema.optional());
+  }
+
+  return schema;
+};
+export const reqIntegerSelect = (
+  label = 'Número',
+  required = true,
+  min = 1,
+  max = null,
+) => {
+  let schema = z.preprocess(
+    (value) => {
+      if (value === '' || value === null || value === undefined) {
+        return undefined;
+      }
+
+      return value;
+    },
+
+    z.coerce
+      .number({
+        required_error: `Debe ingresar ${label.toLowerCase()}`,
+        invalid_type_error: `Debe ingresar ${label.toLowerCase()}`,
+      })
+      .int(`Debe ingresar ${label.toLowerCase()}`)
+      .min(min, `${label} no puede ser negativo`),
+  );
+
+  if (max !== null) {
+    schema = schema.refine(
+      (value) => value <= max,
+      `${label} debe ser menor o igual a ${max}`,
+    );
+  }
+
+  if (!required) {
+    schema = schema.optional();
+  }
+
+  return schema;
+};
+export const reqArrayInteger = (label = 'opción', required = true) => {
+  let schema = z
+    .array(
+      z
+        .number({
+          invalid_type_error: 'Debe seleccionar una opción válida',
+        })
+        .int('Debe seleccionar una opción válida'),
+      {
+        required_error: `Debe seleccionar al menos una ${label}`,
+        invalid_type_error: `Debe seleccionar al menos una ${label}`,
+      },
+    )
+    .min(1, `Debe seleccionar al menos una ${label}`);
+
+  if (!required) {
+    schema = schema.optional();
+  }
+
+  return schema;
+};

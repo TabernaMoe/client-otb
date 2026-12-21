@@ -35,7 +35,7 @@ const notificationConfig = {
     bg: 'bg-blue-50',
     button: 'bg-blue-600 hover:bg-blue-700',
     progress: 'bg-blue-500',
-    duration: 4000,
+    duration: 2000,
   },
 
   warning: {
@@ -78,7 +78,7 @@ function NotificationModal({ notification, onClose }) {
     <div
       className="fixed inset-0 z-200 flex items-center justify-center bg-gray-950/40 p-4 backdrop-blur-[2px]"
       onClick={() => {
-        if (notification.type === 'success') {
+        if (notification.type === 'success' || notification.type === 'info') {
           onClose(notification.id);
         }
       }}

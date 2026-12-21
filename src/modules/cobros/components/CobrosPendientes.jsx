@@ -25,9 +25,13 @@ export default function CobrosPendientes({
             Los cobros aparecerán aquí.
           </div>
         ) : loading ? (
-          <div className="py-16 text-center text-sm text-slate-500">Cargando cobros...</div>
+          <div className="py-16 text-center text-sm text-slate-500">
+            Cargando cobros...
+          </div>
         ) : cobros.length === 0 ? (
-          <div className="py-16 text-center text-sm text-slate-500">No hay cobros pendientes.</div>
+          <div className="py-16 text-center text-sm text-slate-500">
+            No hay cobros pendientes.
+          </div>
         ) : (
           <div className="space-y-3">
             {cobros.map((cobro) => {
@@ -37,7 +41,9 @@ export default function CobrosPendientes({
                 <label
                   key={cobro.id}
                   className={`flex cursor-pointer gap-4 rounded-xl border p-4 transition ${
-                    checked ? 'border-emerald-300 bg-emerald-50' : 'border-slate-200 hover:bg-slate-50'
+                    checked
+                      ? 'border-emerald-300 bg-emerald-50'
+                      : 'border-slate-200 hover:bg-slate-50'
                   }`}
                 >
                   <input
@@ -49,14 +55,21 @@ export default function CobrosPendientes({
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
                       <div>
-                        <p className="font-semibold text-slate-900">{cobro.concepto}</p>
-                        <p className="mt-1 text-sm text-slate-500">{cobro.descripcion}</p>
+                        <p className="font-semibold text-slate-900">
+                          {' '}
+                          {cobro.descripcion}
+                        </p>
+                        <p className="mt-1 text-sm text-slate-500">
+                          {cobro.concepto}
+                        </p>
                       </div>
-                      <p className="font-bold text-emerald-700">{formatMoney(cobro.saldo)}</p>
+                      <p className="font-bold text-emerald-700">
+                        {formatMoney(cobro.saldo)}
+                      </p>
                     </div>
                     <div className="mt-3 flex flex-wrap gap-3 text-xs text-slate-500">
-                      <span>Total: {formatMoney(cobro.monto_total)}</span>
-                      <span>Pagado: {formatMoney(cobro.monto_pagado)}</span>
+                      {/* <span>Total: {formatMoney(cobro.monto_total)}</span>
+                      <span>Pagado: {formatMoney(cobro.monto_pagado)}</span> */}
                       <span>{cobro.estado}</span>
                     </div>
                   </div>
@@ -66,7 +79,9 @@ export default function CobrosPendientes({
           </div>
         )}
 
-        {error && <p className="mt-3 text-sm font-medium text-red-500">{error}</p>}
+        {error && (
+          <p className="mt-3 text-sm font-medium text-red-500">{error}</p>
+        )}
       </div>
     </section>
   );

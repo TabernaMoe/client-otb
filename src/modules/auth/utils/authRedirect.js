@@ -8,7 +8,7 @@ export function getHomeRoute(user) {
   }
 
   if (user.tipo_usuario === 'ADMIN') {
-    return '/admin/dashboard';
+    return '/admin/';
   }
 
   return '/login';

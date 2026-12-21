@@ -66,19 +66,19 @@ export const AdminNav = [
     items: [
       {
         label: 'Acciones',
-        to: '/admin/acciones',
+        to: '/admin/acciones-agua',
         icon: ClipboardDocumentListIcon,
         permission: PERMS.ACCIONES,
       },
       {
         label: 'Detalle de acción',
-        to: '/admin/detalle-pago-accion',
+        to: '/admin/detalle-accion-agua',
         icon: DocumentChartBarIcon,
         permission: PERMS.DETALLE_ACCION,
       },
       {
         label: 'Tipo Acción',
-        to: '/admin/tipo-accion',
+        to: '/admin/tipo-accion-agua',
         icon: RectangleStackIcon,
         permission: PERMS.ACCIONES,
       },
