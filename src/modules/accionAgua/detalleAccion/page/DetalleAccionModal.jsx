@@ -18,7 +18,13 @@ const initialForm = () => ({
   tipo_cobro: '',
 });
 
-export default function SocioModal({ open, isEdit, id, onClose, onSuccess }) {
+export default function DetalleAccionModal({
+  open,
+  isEdit,
+  id,
+  onClose,
+  onSuccess,
+}) {
   const [form, setForm] = useState(initialForm());
   const { closeModal, isModalOpen, modalState, openModal } = useModalManager();
   const [originalForm, setOriginalForm] = useState(null);
@@ -121,9 +127,7 @@ export default function SocioModal({ open, isEdit, id, onClose, onSuccess }) {
       onClose();
     } catch (error) {
       closeModal();
-      notify.error(
-        error.response?.data?.message || 'No se pudo guardar el socio',
-      );
+      notify.error(error.message || 'No se pudo guardar el detalle accion');
     } finally {
       setLoadingSave(false);
     }

@@ -187,8 +187,7 @@ export const reqEnum = ({
   required = true,
 } = {}) => {
   const schema = z.enum(values, {
-    required_error: `Debe seleccionar ${label.toLowerCase()}`,
-    invalid_type_error: `Debe seleccionar ${label.toLowerCase()}`,
+    error: `Debe seleccionar ${label.toLowerCase()}`,
   });
 
   return required ? schema : schema.optional();

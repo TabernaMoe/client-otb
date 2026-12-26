@@ -2,7 +2,7 @@ import axios from 'axios';
 import { normalizeApiError } from './error';
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: import.meta.env.VITE_API_URL || 'http://167.148.33.195:3000/api',
   timeout: 15000,
 });
 

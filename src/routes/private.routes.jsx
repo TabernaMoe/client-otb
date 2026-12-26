@@ -37,14 +37,14 @@ import SocioPage from '../modules/socios/pages/SocioPage';
 // const AccionesPage = lazy(
 //   () => import('../modules/acciones/pages/AccionesPage'),
 // );
+//Acciones Agua
 import AccionAguaPage from '../modules/accionAgua/accion/page/AccionPage';
-// const DetalleAccionPage = lazy(
-//   () => import('../modules/detalleAccion/pages/DetalleAccionPage'),
-// );
 import DetalleAccionAguaPage from '../modules/accionAgua/detalleAccion/page/DetalleAccionPage';
 import TipoAccionAguaPage from '../modules/accionAgua/tiposAccion/page/TipoAccionPage';
-//************ */
-const CobrosPage = lazy(() => import('../modules/cobros/pages/CobrosPage'));
+import CambioNombreAguaPage from '../modules/accionCambioNombre/page/CambioNombrePage';
+//Acciones Alcantarillado
+import AccionAlcantarilladoPage from '../modules/accionAlcantarillado/accion/page/AccionPage';
+import DetalleAccionAlcantarrilladoPage from '../modules/accionAlcantarillado/detalleAccion/page/DetalleAccionPage';
 const AlcantarilladoPage = lazy(
   () => import('../modules/alcantarillado/pages/AlcantarilladoPage'),
 );
@@ -55,13 +55,13 @@ const AccionesAlcantarilladoPage = lazy(
 const CambioNombrePage = lazy(
   () => import('../modules/cambioNombre/pages/CambioNombrePage'),
 );
+//************ */
+import CobrosTab from '../modules/cobros/pages/CobrosTabs';
+
 const LecturasPage = lazy(
   () => import('../modules/lecturas/pages/LecturasPage'),
 );
 
-const CobrosAguaPage = lazy(
-  () => import('../modules/cobrosAgua/pages/CobrosAguaPage'),
-);
 const TarifasPage = lazy(() => import('../modules/tarifas/pages/TarifasPage'));
 const CallesPage = lazy(() => import('../modules/calles/pages/CallesPage'));
 const AsambleasPage = lazy(
@@ -140,26 +140,30 @@ export const privateRoutes = (
 
         <Route element={guard(PERMS.ACCIONES)}>
           <Route path="acciones-agua" element={<AccionAguaPage />} />
-          <Route path="tipo-accion-agua" element={<TipoAccionAguaPage />} />
-
-          <Route path="acciones/adelantos" element={load(AdelantoPagosPage)} />
-          <Route path="alcantarillado" element={load(AlcantarilladoPage)} />
-
-          <Route
-            path="alcantarillado/acciones"
-            element={load(AccionesAlcantarilladoPage)}
-          />
-          <Route path="cambio-nombre" element={load(CambioNombrePage)} />
-          <Route
-            path="cambio-nombre-alcantarillado"
-            element={<CambioNombreAlcantarilladoPage />}
-          />
-        </Route>
-
-        <Route element={guard(PERMS.DETALLE_ACCION)}>
           <Route
             path="detalle-accion-agua"
             element={<DetalleAccionAguaPage />}
+          />
+          <Route path="tipo-accion-agua" element={<TipoAccionAguaPage />} />
+          <Route
+            path="cambio-nombre-agua"
+            element={<CambioNombreAguaPage tipo_servicio={'AGUA'} />}
+          />
+        </Route>
+
+        {/* accion alcantarillado */}
+        <Route element={guard(PERMS.ACCIONES)}>
+          <Route
+            path="accion-alcantarillado"
+            element={<AccionAlcantarilladoPage />}
+          />
+          <Route
+            path="detalle-accion-alcantarrilado"
+            element={<DetalleAccionAlcantarrilladoPage />}
+          />
+          <Route
+            path="cambio-nombre-alcantarillado"
+            element={<CambioNombreAguaPage tipo_servicio={'ALCANTARILLADO'} />}
           />
         </Route>
 
@@ -180,16 +184,12 @@ export const privateRoutes = (
         </Route>
 
         <Route element={guard(PERMS.COBROS)}>
-          <Route path="cobros" element={load(CobrosPage)} />
+          <Route path="cobros" element={<CobrosTab />} />
           <Route path="recibo-universal" element={load(ReciboUniversaPage)} />
           <Route
             path="cobro-universal-dos"
             element={load(CobroUniversalDosPage)}
           />
-        </Route>
-
-        <Route element={guard(PERMS.COBROS_AGUA)}>
-          <Route path="cobros-agua" element={load(CobrosAguaPage)} />
         </Route>
 
         <Route element={guard(PERMS.LECTURAS)}>

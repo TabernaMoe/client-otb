@@ -122,7 +122,7 @@ export default function AccionModal({ open, isEdit, id, onClose, onSuccess }) {
         );
         if (isEdit && id) {
           const response = await AccionAguaService.getById({ id });
-          console.log(response.data);
+
           if (ignore) return;
           if (!response.ok)
             throw new Error(response.message || 'No se pudo obtener la acción');

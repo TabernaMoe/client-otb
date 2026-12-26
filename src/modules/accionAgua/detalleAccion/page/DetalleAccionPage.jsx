@@ -15,7 +15,7 @@ import ConfirmEstadoModal from '../../../../components/ConfirmEstadoModal';
 
 import DetalleAccionModal from './DetalleAccionModal';
 
-export default function TipoAccionPage() {
+export default function DetalleAccionPage() {
   const [filas, setFilas] = useState([]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
@@ -105,7 +105,7 @@ export default function TipoAccionPage() {
 
             <div>
               <h2 className="text-xl font-bold tracking-tight text-slate-900">
-                Gestión de detalles de accion
+                Gestión de detalles de accion agua
               </h2>
 
               <p className="mt-1 text-sm text-slate-500">

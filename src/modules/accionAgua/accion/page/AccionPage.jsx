@@ -83,7 +83,7 @@ export default function AccionPage() {
 
             <div>
               <h2 className="text-xl font-bold tracking-tight text-slate-900">
-                Gestión de detalles de accion
+                Gestión de acciones de agua
               </h2>
 
               <p className="mt-1 text-sm text-slate-500">
@@ -99,13 +99,13 @@ export default function AccionPage() {
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700 active:bg-emerald-800"
           >
             <PlusIcon className="h-5 w-5" />
-            Crear detalle accion
+            Crear accion
           </button>
         </div>
         <div className="grid items-end gap-4 border-t border-slate-100 p-5 md:grid-cols-[1fr_220px]">
           <div>
             <label className="mb-1.5 block text-sm font-medium text-slate-700">
-              Buscar detalle accion
+              Buscar accion
             </label>
 
             <div className="relative">

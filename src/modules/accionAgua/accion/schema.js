@@ -1,7 +1,6 @@
 import z from 'zod';
 import {
   reqString,
-  reqInteger,
   reqEstadoAccion,
   reqArrayInteger,
   reqIntegerSelect,

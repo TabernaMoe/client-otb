@@ -42,7 +42,7 @@ export default function Lecturaspage() {
     } finally {
       setLoading(false);
     }
-  }, [notify]);
+  }, []);
 
   useEffect(() => {
     cargarDatos();

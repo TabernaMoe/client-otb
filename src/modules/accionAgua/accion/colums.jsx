@@ -1,6 +1,6 @@
 import { PencilSquareIcon } from '@heroicons/react/24/outline';
 
-export const getColumns = ({ onEditar, onCambiarEstado }) => [
+export const getColumns = ({ onEditar }) => [
   { accessorKey: 'codigo_interno', header: 'CODIGO INTERNO' },
   { accessorKey: 'ci_socio', header: 'CEDULA INDENTIDAD ' },
   { accessorKey: 'nombre_socio', header: 'SOCIO' },

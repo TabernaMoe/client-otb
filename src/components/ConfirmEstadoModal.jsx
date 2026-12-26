@@ -10,6 +10,7 @@ import {
   ExclamationTriangleIcon,
   XMarkIcon,
   ArrowPathIcon,
+  BanknotesIcon,
 } from '@heroicons/react/24/outline';
 
 const CONFIRM_TYPES = {
@@ -47,6 +48,15 @@ const CONFIRM_TYPES = {
     Icon: ArrowPathIcon,
     iconStyle: 'bg-amber-50 text-amber-700',
     buttonStyle: 'bg-amber-700 hover:bg-amber-800',
+  },
+
+  pagar: {
+    title: 'Confirmar pago',
+    message: '¿Estás seguro de que deseas realizar este pago?',
+    confirmText: 'Confirmar pago',
+    Icon: BanknotesIcon,
+    iconStyle: 'bg-emerald-50 text-emerald-700',
+    buttonStyle: 'bg-emerald-700 hover:bg-emerald-800',
   },
 };
 

@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import CrearMultaView from '../components/CrearMultaView';
 import ListarMultasView from '../components/ListarMultasView';
-import MultarAccionView from '../components/MultarAccionView';
+// import MultarAccionView from '../components/MultarAccionView';
 import MultasTabs from '../components/MultasTabs';
 
 const views = {
   crear: CrearMultaView,
-  multar: MultarAccionView,
+  // multar: MultarAccionView,
   listar: ListarMultasView,
 };
 
@@ -33,9 +33,7 @@ export default function MultasPage() {
 
       <MultasTabs activeView={activeView} onChange={setActiveView} />
 
-      <ActiveView
-        onCreated={() => setActiveView('listar')}
-      />
+      <ActiveView onCreated={() => setActiveView('listar')} />
     </section>
   );
 }

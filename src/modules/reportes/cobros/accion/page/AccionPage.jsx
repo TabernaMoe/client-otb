@@ -3,7 +3,6 @@ import {
   FunnelIcon,
   ArrowPathIcon,
   DocumentTextIcon,
-  ClipboardDocumentListIcon,
 } from '@heroicons/react/24/outline';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';

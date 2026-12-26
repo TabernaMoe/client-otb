@@ -84,7 +84,7 @@ export const AdminNav = [
       },
       {
         label: 'Cambio de nombre',
-        to: '/admin/cambio-nombre',
+        to: '/admin/cambio-nombre-agua',
         icon: PencilSquareIcon,
         permission: PERMS.ACCIONES,
       },
@@ -97,13 +97,13 @@ export const AdminNav = [
     items: [
       {
         label: 'Acciones Alcantarillado',
-        to: '/admin/alcantarillado/acciones',
+        to: '/admin/accion-alcantarillado',
         icon: CircleStackIcon,
         permission: PERMS.ACCIONES,
       },
       {
-        label: 'Alcantarillado',
-        to: '/admin/alcantarillado',
+        label: 'Detalle alcantarillado',
+        to: '/admin/detalle-accion-alcantarrilado',
         icon: WrenchIcon,
         permission: PERMS.ACCIONES,
       },
@@ -271,12 +271,6 @@ export const AdminNav = [
         to: '/admin/multas',
         icon: ReceiptPercentIcon,
         permission: PERMS.MULTAS,
-      },
-      {
-        label: 'Reportes generales',
-        to: '/admin/reportes',
-        icon: ChartBarSquareIcon,
-        permission: PERMS.REPORTES,
       },
     ],
   },
