@@ -1,20 +1,11 @@
 import { api } from '../../services/api';
 import { toServiceError } from '../../services/error';
 
-export class ReciboMadreSerivices {
-  static async create({ payload }) {
-    try {
-      const response = await api.post('/admin/recibo-universal', payload);
-      return response.data;
-    } catch (e) {
-      return toServiceError(e);
-    }
-  }
-
-  static async getSelectAccion({ tipo_servicio, search = '' }) {
+export class ReciboUniversalServices {
+  static async getAcciones({ tipo_servicio, search }) {
     try {
       const response = await api.get(
-        '/admin/cobros-generales/cobros/select-accion',
+        '/admin/cobros/recibo-uniserval/acciones',
         {
           params: {
             tipo_servicio,
@@ -27,9 +18,12 @@ export class ReciboMadreSerivices {
       return toServiceError(e);
     }
   }
-  static async createCobro({ payload }) {
+  static async create({ payload }) {
     try {
-      const response = await api.post('/admin/cobro/crear-cobro', payload);
+      const response = await api.post(
+        '/admin/cobros/recibo-uniserval',
+        payload,
+      );
       return response.data;
     } catch (e) {
       return toServiceError(e);

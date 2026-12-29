@@ -49,7 +49,7 @@ export default function ElegantTextarea({
 
       <div className="mt-2 flex items-center justify-between">
         {error ? (
-          <p className="text-sm font-medium text-sky-500">{error}</p>
+          <p className="text-sm font-medium text-red-500">{error}</p>
         ) : (
           <span />
         )}

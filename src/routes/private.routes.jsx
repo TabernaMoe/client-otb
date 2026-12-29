@@ -9,7 +9,6 @@ import PageLoader from '../components/PageLoader';
 
 import AdminLayout from '../layouts/AdminLayout';
 import SocioLayout from '../layouts/SocioLayout';
-import CambioNombreAlcantarilladoPage from '../modules/cambioNombreAlcantarillado/pages/CambioNombrePage';
 
 import EgresosTab from '../modules/egresos/pages/EgresosTab';
 //reportes
@@ -45,16 +44,7 @@ import CambioNombreAguaPage from '../modules/accionCambioNombre/page/CambioNombr
 //Acciones Alcantarillado
 import AccionAlcantarilladoPage from '../modules/accionAlcantarillado/accion/page/AccionPage';
 import DetalleAccionAlcantarrilladoPage from '../modules/accionAlcantarillado/detalleAccion/page/DetalleAccionPage';
-const AlcantarilladoPage = lazy(
-  () => import('../modules/alcantarillado/pages/AlcantarilladoPage'),
-);
-const AccionesAlcantarilladoPage = lazy(
-  () => import('../modules/alcantarillado/pages/AccionesAlcantarilladoPage'),
-);
 
-const CambioNombrePage = lazy(
-  () => import('../modules/cambioNombre/pages/CambioNombrePage'),
-);
 //************ */
 import CobrosTab from '../modules/cobros/pages/CobrosTabs';
 
@@ -74,16 +64,15 @@ const InventarioPage = lazy(
   () => import('../modules/inventario/pages/InventarioPage'),
 );
 const MultasPage = lazy(() => import('../modules/multas/pages/MultasPage'));
-const AdelantoPagosPage = lazy(
-  () => import('../modules/adelantoPagos/pages/AdelantoPagosPage'),
-);
 
 const ReciboUniversaPage = lazy(
   () => import('../modules/reciboUniversal/page/ReciboUniversaPage'),
 );
-const CobroUniversalDosPage = lazy(
-  () => import('../modules/reciboUniversal/page/cobroUniversalPage'),
-);
+// const CobroUniversalDosPage = lazy(
+//   () => import('../modules/reciboUniversal/page/cobroUniversalPage'),
+// );
+
+import CobroUniversal from '../modules/cobroUniversal/page/CobroUniversal';
 
 // Socio portal pages (lazy)
 const SocioDashboardPage = lazy(
@@ -186,10 +175,7 @@ export const privateRoutes = (
         <Route element={guard(PERMS.COBROS)}>
           <Route path="cobros" element={<CobrosTab />} />
           <Route path="recibo-universal" element={load(ReciboUniversaPage)} />
-          <Route
-            path="cobro-universal-dos"
-            element={load(CobroUniversalDosPage)}
-          />
+          <Route path="cobro-universal-dos" element={<CobroUniversal />} />
         </Route>
 
         <Route element={guard(PERMS.LECTURAS)}>
